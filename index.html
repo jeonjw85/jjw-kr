@@ -3,1333 +3,371 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Jeongwan Jeon</title>
-        <meta name="description" content="Tools by Jeongwan Jeon" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <title>jjw@jjw.kr</title>
+        <meta name="theme-color" content="#000000" />
         <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendard-variable-dynamic-subset.min.css"
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f2f2f2'/%3E%3C/svg%3E"
         />
         <style>
             :root {
-                --bg: #0a0a0a;
-                --text: #e8e8e8;
-                --dim: #9a9a9a;
-                --faint: #7c7c7c;
-                --line: #1f1f1f;
-                --line-strong: #3a3a3a;
+                --bg: #000000;
+                --text: #f2f2f2;
+                --dim: #a8a8a8;
+                --faint: #808080;
             }
             * {
                 margin: 0;
                 padding: 0;
                 box-sizing: border-box;
             }
-            html {
-                scroll-behavior: smooth;
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                background: var(--bg);
             }
             body {
-                background: var(--bg);
                 color: var(--text);
                 font-family:
-                    "Pretendard Variable",
-                    Pretendard,
-                    -apple-system,
-                    BlinkMacSystemFont,
-                    sans-serif;
-                line-height: 1.7;
-                letter-spacing: -0.01em;
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
                 -webkit-font-smoothing: antialiased;
-                word-break: keep-all;
             }
-            a {
-                color: inherit;
+            main {
+                position: fixed;
+                inset: 0;
+                z-index: 2;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                background: var(--bg);
             }
-            :focus-visible {
-                outline: 2px solid var(--text);
-                outline-offset: 3px;
-            }
-            .sr {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                overflow: hidden;
-                clip: rect(0 0 0 0);
-                white-space: nowrap;
-            }
-            .wrap {
-                max-width: 720px;
-                margin: 0 auto;
-                padding: 0 24px;
-            }
-            .skip {
-                position: absolute;
-                left: -9999px;
-                top: 0;
-                background: var(--text);
-                color: var(--bg);
-                padding: 10px 16px;
-            }
-            .skip:focus {
-                left: 16px;
-                top: 16px;
-            }
-
-            header {
-                padding: 26px 0;
-            }
-            header .wrap {
+            .identity {
                 display: flex;
-                align-items: baseline;
-                justify-content: space-between;
+                flex-direction: column;
+                align-items: center;
                 gap: 16px;
-            }
-            .mark {
-                font-weight: 600;
-                letter-spacing: 0.06em;
-                font-size: 0.8rem;
-                text-decoration: none;
-            }
-            nav {
-                display: flex;
-                gap: 18px;
-                align-items: baseline;
-            }
-            nav a,
-            .lang {
-                color: var(--faint);
-                font-size: 0.8rem;
-                text-decoration: none;
-                background: none;
-                border: none;
-                font-family: inherit;
-                cursor: pointer;
-                padding: 0;
-                transition: color 0.15s;
-            }
-            nav a:hover,
-            .lang:hover {
-                color: var(--text);
-            }
-
-            .hero {
-                padding: 48px 0 56px;
                 text-align: center;
             }
-            .hero h1 {
-                font-size: 2.1rem;
-                font-weight: 600;
+            .name {
+                color: var(--dim);
+                font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+                font-weight: 400;
+                letter-spacing: 0.14em;
+                line-height: 1.2;
+            }
+            .email {
+                color: var(--text);
+                font-size: clamp(1.5rem, 5vw, 3.4rem);
+                font-weight: 300;
                 letter-spacing: -0.03em;
-                line-height: 1.25;
-            }
-            .badges {
-                margin-top: 24px;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-                justify-content: center;
-            }
-            .badges a {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 4px 11px 4px 9px;
-                border: 1px solid var(--line-strong);
-                border-radius: 999px;
-                color: var(--dim);
-                font-size: 0.78rem;
-                line-height: 1.6;
+                line-height: 1;
                 text-decoration: none;
-                transition:
-                    color 0.15s,
-                    border-color 0.15s;
+                transition: color 0.2s ease;
             }
-            .badges a:hover {
-                color: var(--text);
-                border-color: var(--dim);
+            .email:hover {
+                color: #ffffff;
             }
-            .badges svg {
-                width: 14px;
-                height: 14px;
-                flex: none;
-                fill: currentColor;
+            .email:focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 8px;
+                border-radius: 4px;
             }
-            .badges svg.outline {
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.6;
-                stroke-linejoin: round;
-                stroke-linecap: round;
+            .gate {
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: 40;
+                padding: 12px 14px;
+                background: transparent;
+                color: #d8d8d8;
+                pointer-events: none;
+                font-family:
+                    ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
             }
-            .hero-mail {
-                margin-top: 20px;
-                font-size: 0.82rem;
-            }
-            .hero-mail a {
-                color: var(--faint);
-                text-decoration: none;
-                transition: color 0.15s;
-            }
-            .hero-mail a:hover {
-                color: var(--text);
-            }
-
-            section {
-                padding: 34px 0 4px;
-            }
-            .sec-head {
-                display: flex;
-                align-items: baseline;
-                justify-content: space-between;
-                gap: 16px;
-                padding-bottom: 12px;
-                border-bottom: 1px solid var(--line);
-            }
-            .sec-head h2 {
-                font-size: 0.85rem;
-                font-weight: 500;
-                color: var(--dim);
-            }
-            .sec-head span {
-                font-size: 0.75rem;
-                color: var(--faint);
-                font-variant-numeric: tabular-nums;
-            }
-
-            .year {
-                padding-top: 22px;
-            }
-            .year h3 {
-                font-size: 0.75rem;
-                font-weight: 500;
-                color: var(--faint);
-                font-variant-numeric: tabular-nums;
-                padding-bottom: 6px;
-            }
-            .proj-list {
-                list-style: none;
-            }
-            .proj {
-                display: grid;
-                grid-template-columns: 1fr auto;
-                grid-template-areas: "name lang" "desc lang";
-                gap: 1px 12px;
-                align-items: baseline;
-                padding: 4px 0;
-                font-size: 0.875rem;
-            }
-            .proj-name {
-                grid-area: name;
-                color: var(--dim);
-                text-decoration: none;
-                overflow-wrap: anywhere;
-                transition: color 0.12s;
-            }
-            a.proj-name:hover {
-                color: var(--text);
-            }
-            .proj.is-private .proj-name {
-                color: var(--faint);
-            }
-            .proj-desc {
-                grid-area: desc;
-                color: var(--faint);
-                font-size: 0.78rem;
+            .gate-report {
+                width: fit-content;
+                max-width: 100%;
+                font-size: 10px;
                 line-height: 1.5;
-                margin-top: 1px;
+                letter-spacing: 0.01em;
             }
-            .proj-desc:empty {
-                display: none;
-            }
-            .proj-lang {
-                grid-area: lang;
-                align-self: start;
-                color: var(--faint);
-                font-size: 0.72rem;
-                white-space: nowrap;
-                min-width: 5.4em;
-                text-align: right;
-            }
-
-            .archive {
-                list-style: none;
-            }
-            .archive li {
-                display: grid;
-                grid-template-columns: 132px 1fr;
-                gap: 4px 20px;
-                padding: 14px 0;
-                border-bottom: 1px solid var(--line);
-            }
-            .archive li:last-child {
-                border-bottom: none;
-            }
-            .entry-when {
-                color: var(--faint);
-                font-size: 0.75rem;
-                font-variant-numeric: tabular-nums;
-                padding-top: 3px;
-            }
-            .entry-name {
-                font-size: 0.92rem;
-            }
-            .entry-desc {
-                grid-column: 2;
-                color: var(--faint);
-                font-size: 0.82rem;
-                line-height: 1.55;
-                margin-top: -2px;
-            }
-
-            footer {
-                padding: 48px 0 64px;
-                margin-top: 32px;
-                border-top: 1px solid var(--line);
-            }
-            footer .wrap {
+            .gate-head {
                 display: flex;
-                flex-wrap: wrap;
-                gap: 8px 20px;
-                justify-content: space-between;
+                gap: 14px;
+                margin-bottom: 6px;
+                color: #8c8c8c;
+                font-size: 9px;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
             }
-            footer,
-            footer a {
-                color: var(--faint);
-                font-size: 0.78rem;
-                text-decoration: none;
+            .gate-rows {
+                display: flex;
+                flex-direction: column;
             }
-            footer a:hover {
-                color: var(--text);
+            .gate-row {
+                display: grid;
+                grid-template-columns: 148px 58px 38px minmax(110px, 1fr);
+                gap: 9px;
+                align-items: baseline;
             }
-
-            @media (max-width: 560px) {
-                .hero {
-                    padding: 24px 0 40px;
+            .gate-name {
+                color: #e6e6e6;
+                white-space: nowrap;
+            }
+            .gate-name em {
+                color: #777777;
+                font-style: normal;
+                font-size: 0.9em;
+            }
+            .gate-status {
+                letter-spacing: 0.06em;
+            }
+            .is-pass .gate-status {
+                color: #9dd6a4;
+            }
+            .is-fail .gate-status {
+                color: #ff7a5c;
+            }
+            .gate-score {
+                color: #c9a86a;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+            }
+            .gate-value {
+                color: #8c8c8c;
+                overflow-wrap: anywhere;
+            }
+            .gate-row.is-fail .gate-value {
+                color: #c98673;
+            }
+            .gate-summary {
+                display: flex;
+                align-items: baseline;
+                gap: 14px;
+                width: fit-content;
+                margin-top: 8px;
+                padding-top: 8px;
+                border-top: 1px solid #262626;
+                color: #e6e6e6;
+                letter-spacing: 0.08em;
+            }
+            .gate-total {
+                color: #c9a86a;
+                font-variant-numeric: tabular-nums;
+            }
+            .gate-result {
+                color: #9dd6a4;
+            }
+            .gate.is-blocked .gate-result {
+                color: #ff7a5c;
+            }
+            .gate-hint {
+                margin-top: 7px;
+                color: #777777;
+                font-size: 9px;
+                letter-spacing: 0.1em;
+            }
+            .gate-failures {
+                color: #ff7a5c;
+                line-height: 1.7;
+                letter-spacing: 0.01em;
+                max-width: 620px;
+            }
+            @media (max-width: 620px) {
+                .gate-report {
+                    font-size: 9px;
+                    line-height: 1.45;
                 }
-                .hero h1 {
-                    font-size: 1.75rem;
+                .gate-row {
+                    grid-template-columns: 104px 50px 28px minmax(56px, 1fr);
+                    gap: 5px;
                 }
-                nav {
-                    gap: 14px;
-                }
-                nav a {
-                    display: none;
-                }
-                .archive li {
-                    grid-template-columns: 1fr;
-                    gap: 2px;
-                }
-                .entry-desc {
-                    grid-column: 1;
-                }
-                .proj-lang {
-                    min-width: 4.6em;
+                .gate-name {
+                    white-space: normal;
                 }
             }
             @media (prefers-reduced-motion: reduce) {
-                *,
-                *::before,
-                *::after {
-                    transition: none !important;
-                }
-                html {
-                    scroll-behavior: auto;
+                .gate,
+                .email {
+                    transition: none;
                 }
             }
         </style>
     </head>
     <body>
-        <a
-            class="skip"
-            href="#projects"
-            data-ko="본문으로 건너뛰기"
-            data-en="Skip to content"
-            >Skip to content</a
-        >
-
-        <header>
-            <div class="wrap">
-                <a class="mark" href="/">JJW</a>
-                <nav id="main-nav" aria-label="Main">
-                    <a
-                        href="#projects"
-                        data-ko="깃허브 프로젝트"
-                        data-en="GitHub Projects"
-                        >GitHub Projects</a
-                    >
-                    <a href="#archive" data-ko="아카이브" data-en="Archive"
-                        >Archive</a
-                    >
-                    <button
-                        class="lang"
-                        type="button"
-                        id="lang"
-                        aria-pressed="false"
-                        aria-label="KO / EN, 한국어로 전환"
-                    >
-                        EN
-                    </button>
-                </nav>
+        <main id="main">
+            <div class="identity">
+                <h1 class="name">Jeongwan Jeon</h1>
+                <a class="email" href="mailto:jjw@jjw.kr">jjw@jjw.kr</a>
             </div>
-        </header>
-
-        <main>
-            <section class="hero">
-                <div class="wrap">
-                    <h1 data-ko="전정완" data-en="Jeongwan Jeon">Jeongwan Jeon</h1>
-                    <div class="badges">
-                        <a
-                            href="https://github.com/jeonjw85"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <path
-                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                                />
-                            </svg>
-                            GitHub</a
-                        >
-                        <a
-                            href="https://huggingface.co/jeonjw"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <path
-                                    d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624"
-                                />
-                            </svg>
-                            Hugging Face</a
-                        >
-                        <a
-                            href="https://www.npmjs.com/~jeonjw85"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <path
-                                    d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"
-                                />
-                            </svg>
-                            npm</a
-                        >
-                        <a
-                            href="https://crates.io/users/jeonjw85"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                class="outline"
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" />
-                                <path d="M3 8.5v7L12 20l9-4.5v-7" />
-                                <path d="M12 13v7" />
-                            </svg>
-                            crates.io</a
-                        >
-                        <a
-                            href="https://hub.docker.com/u/jeonjw"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <path
-                                    d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"
-                                />
-                            </svg>
-                            Docker Hub</a
-                        >
-                    </div>
-                    <p class="hero-mail">
-                        <a href="mailto:jjw@jjw.kr">jjw@jjw.kr</a>
-                    </p>
-                </div>
-            </section>
-
-            <section id="projects" aria-labelledby="projects-h">
-                <div class="wrap">
-                    <div class="sec-head">
-                        <h2
-                            id="projects-h"
-                            data-ko="깃허브 프로젝트"
-                            data-en="GitHub Projects"
-                        >GitHub Projects</h2>
-                        <span data-ko="59개" data-en="59 repos">59 repos</span>
-                    </div>
-                    <div class="year">
-                        <h3>2026</h3>
-                        <ul class="proj-list">
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/Affiliate-Studio"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >Affiliate-Studio</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="제휴 콘텐츠 작성과 WordPress 예약 발행을 관리하는 로컬 서비스"
-                                    data-en="Local service for writing affiliate content and scheduling WordPress posts"
-                                    >Local service for writing affiliate content and scheduling WordPress posts</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/AIJ"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >AIJ</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="LLM 엔드포인트의 탈옥 저항성을 검사하는 비동기 스캐너"
-                                    data-en="Async scanner for jailbreak resistance in LLM endpoints"
-                                    >Async scanner for jailbreak resistance in LLM endpoints</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >ARTEX-ko<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="ARTEX 오픈소스 도구의 한국어화"
-                                    data-en="Korean localisation of the open-source ARTEX tool"
-                                    >Korean localisation of the open-source ARTEX tool</span
-                                ><span class="proj-lang">Go</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/AutoShorts"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >AutoShorts</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Apple Silicon에서 한국어 유튜브 쇼츠를 만드는 로컬 도구"
-                                    data-en="Make Korean YouTube Shorts locally on Apple Silicon, from the CLI or Telegram"
-                                    >Make Korean YouTube Shorts locally on Apple Silicon, from the CLI or Telegram</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >G...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="메뉴 막대에서 쓰는 SwiftUI 기반 macOS GitHub 클라이언트"
-                                    data-en="macOS GitHub client in SwiftUI that lives in the menu bar"
-                                    >macOS GitHub client in SwiftUI that lives in the menu bar</span
-                                ><span class="proj-lang">Swift</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/gitchess"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >gitchess</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="GitHub 이슈로 대국하는 체스"
-                                    data-en="Play chess together through GitHub Issues"
-                                    >Play chess together through GitHub Issues</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/hermes-mail-notifier"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >hermes-mail-notifier</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="중요한 새 메일을 요약해 주는 Hermes Agent 플러그인"
-                                    data-en="Hermes Agent plugin that summarizes important new emails"
-                                    >Hermes Agent plugin that summarizes important new emails</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/learn-elixir-with-algorithm"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >learn-elixir-with-algorithm</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="알고리즘으로 익히는 Elixir 기초"
-                                    data-en="Learning Elixir basics through algorithms"
-                                    >Learning Elixir basics through algorithms</span
-                                ><span class="proj-lang">Elixir</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >n...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="공연 회차를 설정하고 인접석을 계획하는 티켓 명령줄 도구"
-                                    data-en="Command-line tool for planning performance seat allocations"
-                                    >Command-line tool for planning performance seat allocations</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/rapid-photo-web"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >rapid-photo-web</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Rapid Photo Downloader를 브라우저에서 쓰는 컨테이너"
-                                    data-en="Rapid Photo Downloader in your browser, packaged as a single-app container"
-                                    >Rapid Photo Downloader in your browser, packaged as a single-app container</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/refpin"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >refpin</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="소스 위치를 JSON 앵커로 저장하고 파일 변경 후에도 찾아내는 라이브러리"
-                                    data-en="Library for storing source ranges as JSON anchors and locating them after edits"
-                                    >Library for storing source ranges as JSON anchors and locating them after edits</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >S...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="크론, 백업, 배치 작업이 제대로 도는지 감시하는 셀프호스팅 툴"
-                                    data-en="Self-hosted monitor for cron jobs, backups, and batch tasks"
-                                    >Self-hosted monitor for cron jobs, backups, and batch tasks</span
-                                ><span class="proj-lang">Go</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >T...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="미국 주식 신호를 모아 모의매매까지 실행하는 개인용 관제실"
-                                    data-en="Personal dashboard for US stock signals with paper trading"
-                                    >Personal dashboard for US stock signals with paper trading</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/AgentDock"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >AgentDock</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="여러 AI 코딩 에이전트를 격리된 워크트리에서 실행하는 런타임"
-                                    data-en="Runtime for orchestrating AI coding agents across isolated worktrees"
-                                    >Runtime for orchestrating AI coding agents across isolated worktrees</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/CannyGit"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >CannyGit</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="macOS에서 저장소와 워크트리를 한곳에서 관리하는 앱"
-                                    data-en="macOS app for managing Git repositories and worktrees in one place"
-                                    >macOS app for managing Git repositories and worktrees in one place</span
-                                ><span class="proj-lang">Swift</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/DockSnap"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >DockSnap</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Docker Compose 볼륨을 빠르게 저장하고 복원하는 도구"
-                                    data-en="Fast save and restore for Docker Compose development volumes"
-                                    >Fast save and restore for Docker Compose development volumes</span
-                                ><span class="proj-lang">Go</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >i...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="앱 내부 트래픽을 sing-box SOCKS5로 터널링하는 Electron 클라이언트"
-                                    data-en="Electron client that tunnels app traffic through a sing-box SOCKS5 proxy"
-                                    >Electron client that tunnels app traffic through a sing-box SOCKS5 proxy</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/kenfold"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >kenfold</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="AI 에이전트가 기억을 공유하는 셀프호스팅 MCP 서버"
-                                    data-en="Self-hosted memory server that lets AI agents share context over MCP"
-                                    >Self-hosted memory server that lets AI agents share context over MCP</span
-                                ><span class="proj-lang">Go</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/MacSloth"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >MacSloth</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Apple Silicon에서 LoRA 파인튜닝을 돌리는 도구"
-                                    data-en="LoRA fine-tuning on Apple Silicon with MLX"
-                                    >LoRA fine-tuning on Apple Silicon with MLX</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >m...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="모바일프로그래밍 과목 실습"
-                                    data-en="Coursework for a mobile programming class"
-                                    >Coursework for a mobile programming class</span
-                                ><span class="proj-lang">Kotlin</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >m...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="파일 공유와 개발자 유틸을 넣은 Next.js 개인 서버"
-                                    data-en="Next.js personal server with file sharing and developer utilities"
-                                    >Next.js personal server with file sharing and developer utilities</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >o...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="개인 노트와 학습 기록을 모은 Obsidian 보관소"
-                                    data-en="Obsidian vault of personal notes and study records"
-                                    >Obsidian vault of personal notes and study records</span
-                                ><span class="proj-lang"></span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >s...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="좋아하는 노래로 일본어와 영어를 배우는 학습 웹앱"
-                                    data-en="Learn Japanese and English through songs you already like"
-                                    >Learn Japanese and English through songs you already like</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/ytlr"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >ytlr</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="고성능 녹화를 목표로 만든 YouTube 라이브 스트림 기록 도구"
-                                    data-en="YouTube Live Stream recorder and archivist built for high-performance recording"
-                                    >YouTube Live Stream recorder and archivist built for high-performance recording</span
-                                ><span class="proj-lang">Rust</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/2FAC"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >2FAC</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="비밀 키가 기기를 떠나지 않는 로컬 우선 2FA 인증기"
-                                    data-en="Local-first 2FA authenticator. Secrets never leave the machine"
-                                    >Local-first 2FA authenticator. Secrets never leave the machine</span
-                                ><span class="proj-lang">Rust</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/e2ee-kit"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >e2ee-kit</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="X25519 세션과 ChaCha20-Poly1305로 메시지를 암호화하는 킷"
-                                    data-en="End-to-end encryption with X25519 sessions and ChaCha20-Poly1305 messages"
-                                    >End-to-end encryption with X25519 sessions and ChaCha20-Poly1305 messages</span
-                                ><span class="proj-lang">Rust</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >g...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Astro로 다시 만든 구로CC 사이트"
-                                    data-en="The gurocc site rebuilt with Astro"
-                                    >The gurocc site rebuilt with Astro</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/hf2mlx"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >hf2mlx</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Hugging Face 모델을 Apple Silicon용 MLX로 변환하는 도구"
-                                    data-en="Convert Hugging Face models to MLX for Apple Silicon"
-                                    >Convert Hugging Face models to MLX for Apple Silicon</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/homebrew-tap"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >homebrew-tap</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="profNote를 설치하는 Homebrew tap"
-                                    data-en="Homebrew tap for installing profNote"
-                                    >Homebrew tap for installing profNote</span
-                                ><span class="proj-lang">Shell</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >j...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="GitHub 기여 그래프를 채우기 위한 커밋 생성 실험"
-                                    data-en="An experiment at generating commits to fill the contribution graph"
-                                    >An experiment at generating commits to fill the contribution graph</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/Ksecret"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >Ksecret</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="고유식별정보와 서비스 키를 찾는 한국 맞춤 시크릿 스캐너"
-                                    data-en="Korean-tuned secret scanner for resident IDs and service keys"
-                                    >Korean-tuned secret scanner for resident IDs and service keys</span
-                                ><span class="proj-lang">Go</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >Paper<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="PDF와 사진을 기기 안에서만 다루는 Android 문서 앱"
-                                    data-en="Android document app that keeps PDFs and photos on the device"
-                                    >Android document app that keeps PDFs and photos on the device</span
-                                ><span class="proj-lang">Kotlin</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/profNote"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >profNote</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="강의 녹음을 마크다운 노트로 바꾸는 데스크톱 앱"
-                                    data-en="Desktop app that turns lecture recordings into Markdown notes"
-                                    >Desktop app that turns lecture recordings into Markdown notes</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >t...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="작업 로그를 JSONL로 쌓아두는 저장소"
-                                    data-en="Repository that accumulates work logs as JSONL records"
-                                    >Repository that accumulates work logs as JSONL records</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >d...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="개인 서비스 링크와 작은 도구를 모은 인트라넷"
-                                    data-en="Personal intranet that collects service links and small browser tools"
-                                    >Personal intranet that collects service links and small browser tools</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >i...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="카메라 기능을 다루는 Android 앱"
-                                    data-en="An Android app that works with the device camera"
-                                    >An Android app that works with the device camera</span
-                                ><span class="proj-lang">Kotlin</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >M...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="모듈로 나눈 텔레그램 개인 비서 봇"
-                                    data-en="Modular Telegram personal assistant bot"
-                                    >Modular Telegram personal assistant bot</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/Radar"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >Radar</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="같은 네트워크의 기기를 찾아 페어링하고 파일을 주고받는 Android 앱"
-                                    data-en="Android app that finds nearby devices, pairs with them, and transfers files"
-                                    >Android app that finds nearby devices, pairs with them, and transfers files</span
-                                ><span class="proj-lang">Kotlin</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/2FA-Authenticator-Desktop"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >2FA-Authenticator-Desktop</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Windows에서 로컬로 2FA 코드를 관리하는 WinUI 데스크톱 앱"
-                                    data-en="WinUI desktop authenticator that keeps 2FA codes on Windows"
-                                    >WinUI desktop authenticator that keeps 2FA codes on Windows</span
-                                ><span class="proj-lang">C#</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/arduino-smartFarm"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >arduino-smartFarm</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="토양 수분과 조도를 재고 펌프를 제어하는 Arduino 스마트 팜"
-                                    data-en="Arduino smart farm with soil moisture sensing, light sensing, and pump control"
-                                    >Arduino smart farm with soil moisture sensing, light sensing, and pump control</span
-                                ><span class="proj-lang">C++</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/my"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >my</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="파일 공유와 팀 채널을 넣은 Next.js 기반 개인 서버"
-                                    data-en="Next.js personal server with file sharing, team channels, and utilities"
-                                    >Next.js personal server with file sharing, team channels, and utilities</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/PySniff"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >PySniff</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="프로토콜과 프로세스별 대역폭을 보여주는 네트워크 감시 도구"
-                                    data-en="Captures live packets and shows which protocols and processes use bandwidth"
-                                    >Captures live packets and shows which protocols and processes use bandwidth</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/SPP-link-app"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >SPP-link-app</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Bluetooth SPP로 장치와 통신하는 Android 앱"
-                                    data-en="Android app for connecting and talking to devices over Bluetooth SPP"
-                                    >Android app for connecting and talking to devices over Bluetooth SPP</span
-                                ><span class="proj-lang">Kotlin</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >w...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="공공데이터 API로 내일의 여행지를 추천하는 미니 프로젝트"
-                                    data-en="Small project that recommends tomorrow's destination from public data APIs"
-                                    >Small project that recommends tomorrow's destination from public data APIs</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/youtube-music-tunnel"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >youtube-music-tunnel</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="앱 안에서 SOCKS5로 우회하는 YouTube Music 데스크톱 클라이언트"
-                                    data-en="YouTube Music desktop client with app-local SOCKS5 tunneling"
-                                    >YouTube Music desktop client with app-local SOCKS5 tunneling</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/pro-neighbor"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >pro-neighbor</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="웹프런트엔드 과제로 만든 이웃 서비스"
-                                    data-en="A neighbourhood service built as a web front-end assignment"
-                                    >A neighbourhood service built as a web front-end assignment</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/grassMaker"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >grassMaker</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="커밋을 생성해 GitHub 잔디를 채우는 CLI"
-                                    data-en="CLI that fills your GitHub contribution graph by generating commits"
-                                    >CLI that fills your GitHub contribution graph by generating commits</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >g...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Next.js로 만든 개인 웹 프로젝트"
-                                    data-en="A personal web project built with Next.js"
-                                    >A personal web project built with Next.js</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >u...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Next.js로 만든 개발 유틸 모음"
-                                    data-en="Collection of developer utilities built with Next.js"
-                                    >Collection of developer utilities built with Next.js</span
-                                ><span class="proj-lang">TypeScript</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="year">
-                        <h3>2025</h3>
-                        <ul class="proj-list">
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >D...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="일기와 긴 글에 집중한 소셜 다이어리"
-                                    data-en="Social diary platform focused on journals and long-form writing"
-                                    >Social diary platform focused on journals and long-form writing</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >c...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="흡연 입문자를 위한 담배 추천과 기본 정보 안내"
-                                    data-en="Cigarette recommendations and basic guidance for people new to smoking"
-                                    >Cigarette recommendations and basic guidance for people new to smoking</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >j...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="Next.js로 만들었던 이전 버전의 개인 사이트"
-                                    data-en="The earlier version of this site, built with Next.js"
-                                    >The earlier version of this site, built with Next.js</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >m...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="개발자를 위한 온라인 도구 모음"
-                                    data-en="A collection of small online tools for developers"
-                                    >A collection of small online tools for developers</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="year">
-                        <h3>2023</h3>
-                        <ul class="proj-list">
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >i...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="레츠코레일에서 평내호평-용산 ITX를 자동 예매하는 매크로"
-                                    data-en="Automates ITX ticket booking between Pyeongnae-Hopyeong and Yongsan"
-                                    >Automates ITX ticket booking between Pyeongnae-Hopyeong and Yongsan</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >j...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="우아한테크코스 6기 프리코스 자동차 경주 과제"
-                                    data-en="Racing car assignment from the Woowa Tech Course pre-course"
-                                    >Racing car assignment from the Woowa Tech Course pre-course</span
-                                ><span class="proj-lang">Java</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="year">
-                        <h3>2022</h3>
-                        <ul class="proj-list">
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >j...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="GitHub Pages로 운영하던 개인 사이트"
-                                    data-en="Personal site served from GitHub Pages"
-                                    >Personal site served from GitHub Pages</span
-                                ><span class="proj-lang">HTML</span>
-                            </li>
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >L...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="레츠코레일 ITX 자동 예매 스크립트"
-                                    data-en="Script that automates ITX booking on the Korail site"
-                                    >Script that automates ITX booking on the Korail site</span
-                                ><span class="proj-lang">Python</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="year">
-                        <h3>2019</h3>
-                        <ul class="proj-list">
-                            <li class="proj is-private">
-                                <span class="proj-name"
-                                    >v...<span class="sr" data-ko="비공개" data-en="Private">Private</span></span
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="끄투 오픈소스 기반 게임 서버"
-                                    data-en="A game server built on the open-source Kkutu project"
-                                    >A game server built on the open-source Kkutu project</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                            <li class="proj">
-                                <a
-                                    class="proj-name"
-                                    href="https://github.com/jeonjw85/OpenRoom"
-                                    target="_blank"
-                                    rel="noopener"
-                                    >OpenRoom</a
-                                ><span
-                                    class="proj-desc"
-                                    data-ko="방을 만들어 대화하는 Socket.io 기반 채팅 서버와 웹 클라이언트"
-                                    data-en="Socket.io chat server with rooms, plus a web client"
-                                    >Socket.io chat server with rooms, plus a web client</span
-                                ><span class="proj-lang">JavaScript</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section id="archive" aria-labelledby="archive-h">
-                <div class="wrap">
-                    <div class="sec-head">
-                        <h2
-                            id="archive-h"
-                            data-ko="지난 프로젝트"
-                            data-en="Archive"
-                        >Archive</h2>
-                        <span>2013-2023</span>
-                    </div>
-                    <ul class="archive">
-                        <li>
-                            <span class="entry-when">2021-2023</span>
-                            <span class="entry-name" data-ko="알파" data-en="Alpha">Alpha</span>
-                            <span
-                                class="entry-desc"
-                                data-ko="스포츠 스트리밍 프로젝트. 운영 이슈로 종료"
-                                data-en="A sports streaming project. Shut down over operational issues"
-                                >A sports streaming project. Shut down over operational issues</span
-                            >
-                        </li>
-                        <li>
-                            <span class="entry-when">2017.04-2019.01</span>
-                            <span class="entry-name" data-ko="기능봇" data-en="Function bot">Function bot</span>
-                            <span
-                                class="entry-desc"
-                                data-ko="카카오톡 사설 유틸 챗봇"
-                                data-en="A private KakaoTalk utility chatbot"
-                                >A private KakaoTalk utility chatbot</span
-                            >
-                        </li>
-                        <li>
-                            <span class="entry-when">2017-2019</span>
-                            <span class="entry-name" data-ko="끄투 프리서버" data-en="Kkutu private server">Kkutu private server</span>
-                            <span
-                                class="entry-desc"
-                                data-ko="끄투 오픈소스 기반 프리서버"
-                                data-en="A private server built on the open-source Kkutu game"
-                                >A private server built on the open-source Kkutu game</span
-                            >
-                        </li>
-                        <li>
-                            <span class="entry-when">2015?-2016?</span>
-                            <span class="entry-name" data-ko="MCPC서버" data-en="MCPC server">MCPC server</span>
-                            <span
-                                class="entry-desc"
-                                data-ko="마인크래프트 PC 반야생 서버"
-                                data-en="A semi-vanilla Minecraft Java server"
-                                >A semi-vanilla Minecraft Java server</span
-                            >
-                        </li>
-                        <li>
-                            <span class="entry-when">2013?-2014?</span>
-                            <span class="entry-name" data-ko="MCPE서버" data-en="MCPE server">MCPE server</span>
-                            <span
-                                class="entry-desc"
-                                data-ko="마인크래프트 PE 야생 서버"
-                                data-en="A Minecraft Pocket Edition survival server"
-                                >A Minecraft Pocket Edition survival server</span
-                            >
-                        </li>
-                    </ul>
-                </div>
-            </section>
         </main>
 
-        <footer id="contact">
-            <div class="wrap">
-                <span>jjw@jjw.kr</span>
-                <span>
-                    <a
-                        href="https://github.com/jeonjw85"
-                        target="_blank"
-                        rel="noopener"
-                        >GitHub</a
-                    >
-                    <a href="/policy" data-ko="개인정보" data-en="Privacy"
-                        >Privacy</a
-                    >
-                    <a href="/terms" data-ko="약관" data-en="Terms">Terms</a>
-                </span>
-            </div>
-        </footer>
+        <div class="gate" id="gate" aria-hidden="true">
+            <div
+                class="gate-report"
+                id="gate-report"
+                role="status"
+                aria-live="polite"
+            ></div>
+        </div>
 
-        <script>
-            (function () {
-                var root = document.documentElement;
-                var btn = document.getElementById("lang");
+        <script type="module">
+            import { runPerfGate } from "./perf-gate.js";
 
-                function apply(lang) {
-                    root.lang = lang;
-                    document
-                        .querySelectorAll("[data-ko][data-en]")
-                        .forEach(function (el) {
-                            el.textContent = el.getAttribute("data-" + lang);
-                        });
-                    var isEn = lang === "en";
-                    var nav = document.getElementById("main-nav");
-                    if (nav) {
-                        nav.setAttribute("aria-label", isEn ? "Main" : "주요");
-                    }
-                    btn.setAttribute("aria-pressed", String(!isEn));
-                    btn.setAttribute(
-                        "aria-label",
-                        isEn
-                            ? "KO / EN, 한국어로 전환"
-                            : "KO / EN, Switch to English",
-                    );
-                    btn.textContent = isEn ? "EN" : "KO";
-                }
+            const gate = document.getElementById("gate");
+            const report = document.getElementById("gate-report");
+            const params = new URLSearchParams(window.location.search);
+            const debug = params.has("gateDebug");
 
-                apply("en");
+            function format(value, digits) {
+                return Number(value).toFixed(digits);
+            }
 
-                btn.addEventListener("click", function () {
-                    apply(root.lang === "en" ? "ko" : "en");
+            function buildReport(result) {
+                const caps = result.capabilities;
+                const bench = result.benchmarks;
+                const failed = (name) =>
+                    result.failures.some((line) => line.startsWith(name + ":"));
+                const rows = [];
+
+                rows.push({
+                    name: "WASM SIMD",
+                    ok: !!bench.wasmSimd && !failed("wasmSimd"),
+                    score: result.scores.wasmSimd,
+                    value: bench.wasmSimd
+                        ? format(bench.wasmSimd.gflops, 1) + " GFLOPS"
+                        : "—",
                 });
-            })();
+                rows.push({
+                    name: "THREADS",
+                    ok:
+                        !!bench.threads &&
+                        !failed("threads") &&
+                        !failed("crossOriginIsolated") &&
+                        !failed("hardwareConcurrency"),
+                    score: result.scores.threads,
+                    value: bench.threads
+                        ? format(bench.threads.opsPerMs / 1e6, 2) +
+                          "M ops/ms · " +
+                          bench.threads.workers +
+                          "T"
+                        : caps.hardwareConcurrency +
+                          "T · isolated " +
+                          caps.crossOriginIsolated,
+                });
+                rows.push({
+                    name: "WEBGPU",
+                    ok: !!bench.webgpu && !failed("webgpu"),
+                    score: result.scores.webgpu,
+                    value: bench.webgpu
+                        ? format(bench.webgpu.iterationsPerMs / 1e6, 1) +
+                          "M iter/ms"
+                        : "—",
+                });
+                rows.push({
+                    name: "WEBGL2",
+                    ok: caps.webgl2 && !failed("webgl2"),
+                    score: null,
+                    value: caps.webgl2 ? "hardware context" : "unavailable",
+                });
+                rows.push({
+                    name: "OFFSCREENCANVAS",
+                    ok: !!bench.offscreenCanvas && bench.offscreenCanvas.supported,
+                    score: null,
+                    value:
+                        bench.offscreenCanvas && bench.offscreenCanvas.supported
+                            ? "worker transfer"
+                            : "unavailable",
+                });
+                rows.push({
+                    name: "WEBCODECS",
+                    ok: !!bench.webCodecs && bench.webCodecs.supported,
+                    score: null,
+                    value:
+                        bench.webCodecs && bench.webCodecs.encodeCodec
+                            ? bench.webCodecs.encodeCodec
+                            : "unavailable",
+                });
+                rows.push({
+                    name: "AUDIOWORKLET",
+                    ok: caps.audioWorklet,
+                    score: null,
+                    value: "optional",
+                    optional: true,
+                });
+                rows.push({
+                    name: "WEBTRANSPORT",
+                    ok: caps.webTransport,
+                    score: null,
+                    value: "optional",
+                    optional: true,
+                });
+
+                report.innerHTML =
+                    '<div class="gate-head"><span>PERF GATE</span><span>' +
+                    caps.hardwareConcurrency +
+                    " THREADS</span></div>" +
+                    '<div class="gate-rows">' +
+                    rows
+                        .map((row) => {
+                            const cls = row.ok ? "is-pass" : "is-fail";
+                            const status = row.ok ? "SUCCESS" : "FAIL";
+                            const score =
+                                row.score === null || row.score === undefined
+                                    ? "—"
+                                    : format(row.score, 0);
+                            return (
+                                '<div class="gate-row ' +
+                                cls +
+                                '"><span class="gate-name">' +
+                                row.name +
+                                " <em>" +
+                                (row.optional ? "optional" : "") +
+                                '</em></span><span class="gate-status">' +
+                                status +
+                                '</span><span class="gate-score">' +
+                                score +
+                                '</span><span class="gate-value">' +
+                                row.value +
+                                "</span></div>"
+                            );
+                        })
+                        .join("") +
+                    "</div>" +
+                    '<div class="gate-summary"><span>TOTAL</span><span class="gate-total">' +
+                    format(result.score, 1) +
+                    '</span><span class="gate-result">' +
+                    (result.pass ? "PASS" : "FAIL") +
+                    "</span></div>" +
+                    (!result.pass
+                        ? '<p class="gate-hint gate-failures">' +
+                          result.failures.join("<br>") +
+                          "</p>"
+                        : "");
+            }
+
+            runPerfGate({ debug })
+                .then((result) => {
+                    window.__perfGate = result;
+                    if (debug || !result.pass) {
+                        console[result.pass ? "info" : "warn"](
+                            "[perf-gate]",
+                            result,
+                        );
+                    }
+                    buildReport(result);
+                    if (!result.pass) {
+                        gate.classList.add("is-blocked");
+                        document.documentElement.dataset.gate = "failed";
+                    }
+                })
+                .catch((error) => {
+                    console.error("[perf-gate] fatal", error);
+                    if (gate) gate.classList.add("is-blocked");
+                    document.documentElement.dataset.gate = "failed";
+                });
         </script>
     </body>
 </html>
